@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+project_id = "your-gcp-project-id"
+region     = "us-central1"
+
+# Optional safety services (Cloud DLP and Model Armor).
+enable_optional_safety_apis = true
+
+# Optional Cloud SQL Postgres for persistent sessions.
+enable_cloud_sql = false
+# cloud_sql_tier            = "db-f1-micro"
+# cloud_sql_private_network = "projects/your-gcp-project-id/global/networks/default"

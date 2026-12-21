@@ -1,0 +1,100 @@
+{
+  "eval_set_id": "lab_ops_incident_triage_golden",
+  "name": "Incident triage golden set",
+  "description": "Read-only incident triage requests against the synthetic fixtures. Expected tool calls list only calls with deterministic arguments; the trajectory criterion uses IN_ORDER matching so free-text runbook searches and agent transfers do not affect the score.",
+  "eval_cases": [
+    {
+      "eval_id": "active_sev2_incident_status",
+      "conversation": [
+        {
+          "invocation_id": "incident-golden-001",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {"text": "What is the current status and severity of incident INC-1001? Do not create or escalate anything."}
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {"text": "Summary: INC-1001 is a SEV2 incident on checkout-api and its status is investigating. Checkout requests are failing at roughly 7 percent since a deploy. Likely cause: connection pool exhaustion against the payments database. Next steps: follow runbook RB-101, compare the error rate with the deploy time and roll back if they coincide. Desk action: none."}
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {"name": "lookup_incident_by_id", "args": {"incident_id": "INC-1001"}}
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "lab_ops_triage_agent",
+        "user_id": "eval-user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "unknown_incident_id",
+      "conversation": [
+        {
+          "invocation_id": "incident-golden-002",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {"text": "Can you check incident INC-9999 for me?"}
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {"text": "Summary: No incident exists with ID INC-9999, so it could not be triaged. Likely cause: unknown. Next steps: please confirm the incident ID. Desk action: none."}
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {"name": "lookup_incident_by_id", "args": {"incident_id": "INC-9999"}}
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "lab_ops_triage_agent",
+        "user_id": "eval-user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "resolved_incident_needs_no_action",
+      "conversation": [
+        {
+          "invocation_id": "incident-golden-003",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {"text": "Is incident INC-1005 still a problem?"}
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {"text": "Summary: INC-1005 is a SEV3 incident on notification-hub and its status is resolved. Transactional email was delayed while a queue consumer was stuck; the consumer was restarted and the queue drained. Likely cause: a stuck queue consumer. Next steps: none required unless delays return. Desk action: none."}
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {"name": "lookup_incident_by_id", "args": {"incident_id": "INC-1005"}}
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "lab_ops_triage_agent",
+        "user_id": "eval-user",
+        "state": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "_comment": "Synthetic fixture data. These runbooks are invented for demonstration.",
+  "runbooks": [
+    {
+      "article_id": "RB-101",
+      "title": "Checkout API 5xx errors and database connection pool exhaustion",
+      "service": "checkout-api",
+      "keywords": ["checkout", "5xx", "errors", "connection", "pool", "exhaustion", "database", "deploy", "rollback"],
+      "summary": "Diagnose elevated checkout failures caused by connection pool exhaustion, usually after a deploy that changes pool sizing or query patterns.",
+      "steps": [
+        "Compare the error rate against the most recent deploy time.",
+        "Check active versus maximum connections on the payments database pool.",
+        "If the errors started with a deploy, roll back to the previous release.",
+        "If the pool is saturated without a deploy, raise the pool limit by 25 percent and watch for recovery.",
+        "Escalate to the payments on-call if the error rate stays above 2 percent for 15 minutes."
+      ]
+    },
+    {
+      "article_id": "RB-102",
+      "title": "Identity gateway login latency and token cache misses",
+      "service": "identity-gateway",
+      "keywords": ["identity", "login", "latency", "token", "cache", "misses", "signing", "key", "slo"],
+      "summary": "Restore login latency when token signing key lookups miss the cache, typically after cache nodes are resized or restarted.",
+      "steps": [
+        "Confirm the cache hit ratio for signing keys.",
+        "Pre-warm the signing key cache from the key service.",
+        "Verify that cache node memory limits match the resized instance class.",
+        "Escalate to the identity on-call if p95 latency stays above 2 seconds for 30 minutes."
+      ]
+    },
+    {
+      "article_id": "RB-103",
+      "title": "Billing ledger duplicate charges and batch reconciliation",
+      "service": "billing-ledger",
+      "keywords": ["billing", "ledger", "duplicate", "charge", "charges", "batch", "reconciliation", "refund", "retry"],
+      "summary": "Contain and reconcile duplicate charges posted by the ledger writer, then refund affected orders under the duplicate charge policy.",
+      "steps": [
+        "Pause the ledger writer retry queue to stop further duplicates.",
+        "Run the reconciliation report for the affected batch window.",
+        "Refund each confirmed duplicate under the duplicate_charge policy.",
+        "Escalate to the payments on-call before re-enabling the retry queue."
+      ]
+    },
+    {
+      "article_id": "RB-104",
+      "title": "Data pipeline batch job delays and worker pool sizing",
+      "service": "data-pipeline",
+      "keywords": ["data", "pipeline", "batch", "job", "delay", "delayed", "worker", "pool", "backlog", "nightly"],
+      "summary": "Recover delayed batch jobs by resizing the worker pool and draining the backlog.",
+      "steps": [
+        "Check queue depth and worker utilisation for the job window.",
+        "Scale the worker pool to clear the backlog.",
+        "Confirm downstream tables have been refreshed."
+      ]
+    },
+    {
+      "article_id": "RB-105",
+      "title": "Notification hub email delays and stuck queue consumers",
+      "service": "notification-hub",
+      "keywords": ["notification", "email", "delay", "delayed", "queue", "consumer", "stuck", "transactional"],
+      "summary": "Clear delayed transactional email by restarting stuck queue consumers.",
+      "steps": [
+        "Inspect consumer lag on the transactional email queue.",
+        "Restart consumers that have stopped acknowledging messages.",
+        "Confirm the queue drains and delivery latency returns to normal."
+      ]
+    }
+  ]
+}

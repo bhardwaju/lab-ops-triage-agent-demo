@@ -1,0 +1,65 @@
+{
+  "_comment": "Synthetic fixture data. Every incident here is invented for demonstration.",
+  "incidents": [
+    {
+      "incident_id": "INC-1001",
+      "title": "Elevated 5xx error rate on checkout-api",
+      "severity": "SEV2",
+      "status": "investigating",
+      "affected_service": "checkout-api",
+      "opened_at": "2026-01-15T08:12:00Z",
+      "summary": "Checkout requests are failing at roughly 7 percent since the 08:05 UTC deploy. Error logs show connection pool exhaustion against the payments database.",
+      "assigned_team": "payments",
+      "escalation_level": 0,
+      "runbook_ids": ["RB-101"]
+    },
+    {
+      "incident_id": "INC-1002",
+      "title": "Login latency above SLO on identity-gateway",
+      "severity": "SEV3",
+      "status": "open",
+      "affected_service": "identity-gateway",
+      "opened_at": "2026-01-15T09:40:00Z",
+      "summary": "p95 login latency is 2.8 seconds against a 1 second objective. Token signing key cache misses increased after the cache nodes were resized.",
+      "assigned_team": "identity",
+      "escalation_level": 0,
+      "runbook_ids": ["RB-102"]
+    },
+    {
+      "incident_id": "INC-1003",
+      "title": "Nightly data-pipeline aggregation job delayed",
+      "severity": "SEV4",
+      "status": "mitigated",
+      "affected_service": "data-pipeline",
+      "opened_at": "2026-01-14T02:30:00Z",
+      "summary": "The nightly aggregation job finished four hours late because a worker pool was undersized. The pool was scaled up and the backlog has cleared.",
+      "assigned_team": "platform",
+      "escalation_level": 0,
+      "runbook_ids": ["RB-104"]
+    },
+    {
+      "incident_id": "INC-1004",
+      "title": "Duplicate charge batch posted by billing-ledger",
+      "severity": "SEV2",
+      "status": "investigating",
+      "affected_service": "billing-ledger",
+      "opened_at": "2026-01-13T16:05:00Z",
+      "summary": "A retry storm in the ledger writer posted a batch of renewal charges twice. Affected orders need duplicate charge refunds once the batch is reconciled.",
+      "assigned_team": "payments",
+      "escalation_level": 1,
+      "runbook_ids": ["RB-103"]
+    },
+    {
+      "incident_id": "INC-1005",
+      "title": "Delayed transactional email from notification-hub",
+      "severity": "SEV3",
+      "status": "resolved",
+      "affected_service": "notification-hub",
+      "opened_at": "2026-01-10T11:20:00Z",
+      "summary": "Transactional email was delayed by up to 40 minutes while a queue consumer was stuck. The consumer was restarted and the queue drained.",
+      "assigned_team": "platform",
+      "escalation_level": 0,
+      "runbook_ids": ["RB-105"]
+    }
+  ]
+}

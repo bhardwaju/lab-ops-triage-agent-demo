@@ -1,0 +1,12 @@
+# Runtime dependencies for `adk deploy agent_engine`, which packages this folder.
+# Keep in sync with [project.dependencies] in pyproject.toml.
+google-adk[db]>=2.16,<3
+aiosqlite>=0.21
+pydantic>=2.12,<3
+structlog>=24.1
+opentelemetry-api>=1.39
+opentelemetry-sdk>=1.39
+opentelemetry-exporter-otlp-proto-http>=1.39
+python-dotenv>=1,<2
+# Deployed agents read GOOGLE_API_KEY from Secret Manager.
+google-cloud-secret-manager>=2.22,<3

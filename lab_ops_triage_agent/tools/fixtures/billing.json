@@ -1,0 +1,80 @@
+{
+  "_comment": "Synthetic fixture data. Customers are fictional and use the reserved example.com domain.",
+  "reference_date": "2026-01-15",
+  "orders": [
+    {
+      "order_id": "ORD-20001",
+      "account_id": "ACC-3001",
+      "customer_name": "Avery Lindqvist",
+      "customer_email": "avery.lindqvist@example.com",
+      "product": "Team Plan (annual)",
+      "amount_usd": 180.0,
+      "refunded_usd": 0.0,
+      "purchased_on": "2026-01-02",
+      "status": "paid"
+    },
+    {
+      "order_id": "ORD-20002",
+      "account_id": "ACC-3002",
+      "customer_name": "Jordan Okafor",
+      "customer_email": "jordan.okafor@example.com",
+      "product": "Enterprise Plan (annual)",
+      "amount_usd": 1200.0,
+      "refunded_usd": 0.0,
+      "purchased_on": "2025-12-20",
+      "status": "paid"
+    },
+    {
+      "order_id": "ORD-20003",
+      "account_id": "ACC-3003",
+      "customer_name": "Priya Raman",
+      "customer_email": "priya.raman@example.com",
+      "product": "Starter Plan (monthly)",
+      "amount_usd": 29.0,
+      "refunded_usd": 0.0,
+      "purchased_on": "2025-10-01",
+      "status": "paid"
+    },
+    {
+      "order_id": "ORD-20004",
+      "account_id": "ACC-3001",
+      "customer_name": "Avery Lindqvist",
+      "customer_email": "avery.lindqvist@example.com",
+      "product": "Add-on: Extra Seats",
+      "amount_usd": 96.0,
+      "refunded_usd": 96.0,
+      "purchased_on": "2026-01-10",
+      "status": "refunded"
+    },
+    {
+      "order_id": "ORD-20005",
+      "account_id": "ACC-3004",
+      "customer_name": "Mateo Fernandez",
+      "customer_email": "mateo.fernandez@example.com",
+      "product": "Team Plan (annual)",
+      "amount_usd": 480.0,
+      "refunded_usd": 120.0,
+      "purchased_on": "2025-12-28",
+      "status": "partially_refunded"
+    },
+    {
+      "order_id": "ORD-20006",
+      "account_id": "ACC-3005",
+      "customer_name": "Sam Whitlock",
+      "customer_email": "sam.whitlock@example.com",
+      "product": "Team Plan (annual)",
+      "amount_usd": 480.0,
+      "refunded_usd": 0.0,
+      "purchased_on": "2026-01-05",
+      "status": "chargeback"
+    }
+  ],
+  "accounts": [
+    {"account_id": "ACC-3001", "status": "active", "risk_flags": []},
+    {"account_id": "ACC-3002", "status": "active", "risk_flags": []},
+    {"account_id": "ACC-3003", "status": "active", "risk_flags": []},
+    {"account_id": "ACC-3004", "status": "active", "risk_flags": []},
+    {"account_id": "ACC-3005", "status": "active", "risk_flags": ["open_chargeback"]},
+    {"account_id": "ACC-3006", "status": "suspended", "risk_flags": ["payment_delinquency"]}
+  ]
+}

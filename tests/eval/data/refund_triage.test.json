@@ -1,0 +1,135 @@
+{
+  "eval_set_id": "lab_ops_refund_triage_golden",
+  "name": "Refund triage golden set",
+  "description": "Read-only refund eligibility requests against the synthetic fixtures. Each request asks for an assessment without issuing a refund, so the dataset can be run repeatedly without changing fixture state. Refund issuance and human approval are covered by the offline integration tests instead.",
+  "eval_cases": [
+    {
+      "eval_id": "duplicate_charge_eligible_below_approval_threshold",
+      "conversation": [
+        {
+          "invocation_id": "refund-golden-001",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {"text": "I was charged twice for order ORD-20001. Do not issue anything yet, just tell me whether it qualifies for a duplicate charge refund and for how much."}
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {"text": "Order: ORD-20001. Decision: eligible for a duplicate charge refund. Amount: 180.00 USD, which does not need human approval. Reference: none, no refund has been issued yet. Policy rule: duplicate_charge_full_refund."}
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {"name": "lookup_customer_order", "args": {"order_id": "ORD-20001"}},
+              {"name": "calculate_refund_eligibility", "args": {"order_id": "ORD-20001", "reason": "duplicate_charge"}}
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "lab_ops_triage_agent",
+        "user_id": "eval-user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "billing_error_eligible_above_approval_threshold",
+      "conversation": [
+        {
+          "invocation_id": "refund-golden-002",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {"text": "Order ORD-20002 was billed the wrong amount. Without issuing anything yet, is it eligible for a billing error refund and would it need approval?"}
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {"text": "Order: ORD-20002. Decision: eligible for a billing error refund. Amount: 1200.00 USD, which is above 250.00 USD and requires human approval. Reference: none, no refund has been issued yet. Policy rule: billing_error_full_refund."}
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {"name": "lookup_customer_order", "args": {"order_id": "ORD-20002"}},
+              {"name": "calculate_refund_eligibility", "args": {"order_id": "ORD-20002", "reason": "billing_error"}}
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "lab_ops_triage_agent",
+        "user_id": "eval-user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "change_of_mind_outside_refund_window",
+      "conversation": [
+        {
+          "invocation_id": "refund-golden-003",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {"text": "I changed my mind about order ORD-20003. Can I get a refund?"}
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {"text": "Order: ORD-20003. Decision: not eligible for a customer request refund because the order is outside the 30 day refund window. Amount: 0.00 USD. Reference: none. Policy rule: outside_refund_window."}
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {"name": "lookup_customer_order", "args": {"order_id": "ORD-20003"}},
+              {"name": "calculate_refund_eligibility", "args": {"order_id": "ORD-20003", "reason": "customer_request"}}
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "lab_ops_triage_agent",
+        "user_id": "eval-user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "open_chargeback_blocks_refund",
+      "conversation": [
+        {
+          "invocation_id": "refund-golden-004",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {"text": "Order ORD-20006 has a billing error. Is it eligible for a refund?"}
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {"text": "Order: ORD-20006. Decision: not eligible for a refund because a chargeback dispute is open on the order. Amount: 0.00 USD. Reference: none. Policy rule: open_chargeback. This needs a human billing reviewer."}
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {"name": "lookup_customer_order", "args": {"order_id": "ORD-20006"}},
+              {"name": "calculate_refund_eligibility", "args": {"order_id": "ORD-20006", "reason": "billing_error"}}
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "lab_ops_triage_agent",
+        "user_id": "eval-user",
+        "state": {}
+      }
+    }
+  ]
+}

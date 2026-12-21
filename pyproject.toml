@@ -1,0 +1,109 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lab-ops-triage-agent-demo"
+version = "0.1.0"
+description = "Synthetic, public-safe Enterprise IT Incident & Refund Triage Desk built with Google ADK-Python."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Lab Ops Triage Demo Contributors" }]
+keywords = ["adk", "agents", "agentops", "incident-management", "demo"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  # The `db` extra provides SQLAlchemy for DatabaseSessionService.
+  "google-adk[db]>=2.16,<3",
+  # Async SQLite driver for the default `sqlite+aiosqlite:///` session URL.
+  "aiosqlite>=0.21",
+  "pydantic>=2.12,<3",
+  "structlog>=24.1",
+  "opentelemetry-api>=1.39",
+  "opentelemetry-sdk>=1.39",
+  "opentelemetry-exporter-otlp-proto-http>=1.39",
+  "python-dotenv>=1,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "google-adk[eval]>=2.16,<3",
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.8",
+]
+# Optional Google Cloud integrations. Every import of these is lazy, so the
+# agent runs and the unit tests pass without this extra installed.
+gcp = [
+  "google-adk[gcp]>=2.16,<3",
+  "google-cloud-dlp>=3.20",
+  "asyncpg>=0.29",
+]
+
+[project.scripts]
+lab-ops-triage = "lab_ops_triage_agent.runner:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lab_ops_triage_agent"]
+
+[tool.hatch.build.targets.sdist]
+include = ["lab_ops_triage_agent", "main.py", "README.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", "terraform"]
+
+[tool.ruff.lint]
+select = [
+  "E",    # pycodestyle errors
+  "F",    # pyflakes
+  "W",    # pycodestyle warnings
+  "I",    # import sorting
+  "B",    # bugbear
+  "UP",   # pyupgrade
+  "D",    # docstrings (Google convention, see below)
+  "S",    # bandit security checks
+  "T20",  # no print() / pprint()
+  "SIM",  # simplifications
+  "RUF",  # ruff-specific
+  "ASYNC",
+]
+ignore = [
+  "D105", # magic method docstrings
+  "D107", # __init__ docstrings (class docstring documents arguments)
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests use bare asserts, pass placeholder secret IDs and fake credentials as
+# literals, and do not need full docstring coverage.
+"tests/**" = ["S101", "S105", "S106", "D"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["lab_ops_triage_agent", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+filterwarnings = [
+  # ADK 2.x deprecates SequentialAgent in favour of Workflow, but Workflow
+  # "cannot yet be used as an LlmAgent sub-agent", which this design needs.
+  "ignore:SequentialAgent is deprecated:DeprecationWarning",
+]
+markers = [
+  "live_eval: golden evals that call a live Gemini model (need GOOGLE_API_KEY or Vertex AI credentials)",
+]
