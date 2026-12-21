@@ -247,9 +247,9 @@ def test_secret_manager_client_is_imported_lazily_and_asked_for_latest(monkeypat
     assert requests == [
         {"name": "projects/demo-project/secrets/lab-ops-google-api-key/versions/latest"}
     ]
-    assert "secretmanager" not in vars(
-        secrets_module
-    ), "the client must not be a module-level import"
+    assert "secretmanager" not in vars(secrets_module), (
+        "the client must not be a module-level import"
+    )
 
 
 # --------------------------------------------------------- repo hygiene
