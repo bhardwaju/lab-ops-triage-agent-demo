@@ -201,7 +201,7 @@ async def test_large_refund_pauses_for_approval_and_survives_a_restart(tmp_path,
 
 
 async def test_rejected_approval_leaves_state_unchanged(tmp_path, log_events):
-    runner, fast, _ = make_runner(
+    runner, _fast, _ = make_runner(
         tmp_path,
         fast=[
             call("transfer_to_agent", agent_name="refund_specialist"),
