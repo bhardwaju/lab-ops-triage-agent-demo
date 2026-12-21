@@ -118,9 +118,9 @@ def test_eval_config_uses_in_order_trajectory_matching():
     config = EvalConfig.model_validate(raw)
     assert set(config.criteria) == set(raw["criteria"])
     found = AgentEvaluator.find_config_for_test_file(str(DATA_DIR / DATASETS[0]))
-    assert set(found.criteria) == set(
-        raw["criteria"]
-    ), "the evaluator must pick up test_config.json"
+    assert set(found.criteria) == set(raw["criteria"]), (
+        "the evaluator must pick up test_config.json"
+    )
 
 
 async def test_evaluator_can_load_the_agent_and_app_by_module_name():
